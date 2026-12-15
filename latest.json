@@ -1,10 +1,18 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "releasedAt": "2026-12-15",
   "notes": [
     {
       "kind": "New",
-      "text": "A first update, to try how Flagshot tells you about new versions"
+      "text": "The menu shows which version of Flagshot you have"
+    },
+    {
+      "kind": "Fix",
+      "text": "After an update, Settings shows the new version straight away"
+    },
+    {
+      "kind": "Fix",
+      "text": "A copy loaded from a folder says so, and how to update it"
     }
   ]
 }
