@@ -1,0 +1,10 @@
+{
+  "version": "0.1.1",
+  "releasedAt": "2026-12-15",
+  "notes": [
+    {
+      "kind": "New",
+      "text": "A first update, to try how Flagshot tells you about new versions"
+    }
+  ]
+}
