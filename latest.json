@@ -1,30 +1,14 @@
 {
-  "version": "0.1.10",
+  "version": "0.1.11",
   "releasedAt": "2026-12-21",
   "notes": [
     {
       "kind": "New",
-      "text": "Selecting an area shows a cross pointer"
+      "text": "Installed from a zip? Add Flagshot once from https://chromewebstore.google.com/detail/flagshot/imlkehlidgkeglaokgmhholkmfkmkmpn and it updates itself from then on"
     },
     {
       "kind": "New",
-      "text": "In an HTML review, Change and Question put you straight in the comment box"
-    },
-    {
-      "kind": "Fix",
-      "text": "Full page takes pinned and animated sections once instead of repeating them"
-    },
-    {
-      "kind": "Fix",
-      "text": "Esc in the editor keeps your screenshots, on every page"
-    },
-    {
-      "kind": "Fix",
-      "text": "Recording starts only once the microphone is allowed"
-    },
-    {
-      "kind": "Fix",
-      "text": "Pins without a note are left out of the copied image"
+      "text": "Add more is now the main button after you select an area or element"
     }
   ]
 }
