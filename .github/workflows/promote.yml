@@ -1,0 +1,42 @@
+# Makes next.json the announced latest.json once the Chrome Web Store hands that version out
+# (.github/promote.mjs). No secrets: it writes to this repository only, with the run's own token.
+name: Announce when the store has it
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths: [next.json, .github/**]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write # a push made by a workflow does not rebuild the page by itself
+  actions: write # GitHub turns a schedule off after 60 quiet days; the last step resets that
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/promote.mjs
+      - name: Publish the announcement
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- latest.json; then exit 0; fi
+          git config user.name 'flagshot-release'
+          git config user.email 'noreply@github.com'
+          git add latest.json
+          git commit -m "Announce $(node -p "require('./latest.json').version")"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Keep the schedule on
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/promote.yml/enable"

@@ -1,0 +1,14 @@
+{
+  "version": "0.1.12",
+  "releasedAt": "2026-12-21",
+  "notes": [
+    {
+      "kind": "New",
+      "text": "Installed from a zip? Add Flagshot once from https://chromewebstore.google.com/detail/flagshot/imlkehlidgkeglaokgmhholkmfkmkmpn and it updates itself from then on"
+    },
+    {
+      "kind": "Fix",
+      "text": "Updates no longer says the store doesn't have a version it already has"
+    }
+  ]
+}
