@@ -2,6 +2,9 @@
 # (.github/promote.mjs). No secrets: it writes to this repository only, with the run's own token.
 name: Announce when the store has it
 
+# A release (a push of next.json) starts it, and it asks every 5 minutes until the version is there: a run
+# lasts up to 5.5 hours and starts the next one, for 7 days at most. The schedule is only the backup: GitHub
+# runs it hours late (22 Dec 2026).
 on:
   schedule:
     - cron: '7,22,37,52 * * * *'
@@ -17,17 +20,22 @@ permissions:
 
 concurrency:
   group: promote
-  cancel-in-progress: false
+  # A new release takes over from the run that waits for the one before.
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   promote:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - run: node .github/promote.mjs
+        with:
+          ref: main
+          fetch-depth: 0
+      - id: ask
+        run: node .github/promote.mjs --wait 330
       - name: Publish the announcement
         run: |
           set -euo pipefail
@@ -38,5 +46,12 @@ jobs:
           git commit -m "Announce $(node -p "require('./latest.json').version")"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Still in review, go on in a new run
+        if: steps.ask.outputs.waiting == 'yes'
+        run: |
+          set -euo pipefail
+          AGE=$(( $(date +%s) - $(git log -1 --format=%ct -- next.json) ))
+          if [ "$AGE" -gt 604800 ]; then echo "::warning::next.json has waited 7 days; the schedule goes on asking."; exit 0; fi
+          gh workflow run promote.yml --ref main
       - name: Keep the schedule on
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/promote.yml/enable"
