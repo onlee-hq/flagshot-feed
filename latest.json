@@ -1,6 +1,6 @@
 {
-  "version": "0.1.13",
-  "releasedAt": "2026-12-22",
+  "version": "0.2.0",
+  "releasedAt": "2026-12-24",
   "notes": [
     {
       "kind": "New",
@@ -8,11 +8,15 @@
     },
     {
       "kind": "New",
-      "text": "In the editor, Download can save the screenshot as an image"
+      "text": "A new look and a new icon, in the menu, the editor, Recent captures and Settings"
     },
     {
       "kind": "New",
-      "text": "Updates arrive sooner: Flagshot looks for a new version every hour"
+      "text": "Attach files to a note, and pick the thickness of your lines"
+    },
+    {
+      "kind": "New",
+      "text": "The PDF and the HTML review have a new design, and reviewers can answer each note"
     }
   ]
 }
