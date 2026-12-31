@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "releasedAt": "2026-12-24",
+  "version": "0.2.1",
+  "releasedAt": "2026-12-31",
   "notes": [
     {
       "kind": "New",
@@ -8,15 +8,23 @@
     },
     {
       "kind": "New",
-      "text": "A new look and a new icon, in the menu, the editor, Recent captures and Settings"
+      "text": "After a capture, resize the area with eight handles, use a 3 second timer, and keep your last tool and colour"
     },
     {
       "kind": "New",
-      "text": "Attach files to a note, and pick the thickness of your lines"
+      "text": "The editor has a new layout with a Send button, and Recapture takes the same screenshot again after a fix"
     },
     {
       "kind": "New",
-      "text": "The PDF and the HTML review have a new design, and reviewers can answer each note"
+      "text": "The HTML review has a new layout, shows every answer at a glance, and works well on a phone"
+    },
+    {
+      "kind": "New",
+      "text": "In Recent captures, pick several screenshots and open them as one review or delete them"
+    },
+    {
+      "kind": "Fix",
+      "text": "A page detail switched off with In PDF now stays off in the PDF"
     }
   ]
 }
